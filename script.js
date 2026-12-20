@@ -1,6 +1,7 @@
 (() => {
   const cv = document.getElementById('c'), ctx = cv.getContext('2d');
   const msg = document.getElementById('msg'), hint = document.getElementById('hint');
+setTimeout(() => hint.classList.add('hide'), 9000);
   let W, H, dpr = Math.min(window.devicePixelRatio || 1, 2);
   function resize() {
     W = innerWidth; H = innerHeight;

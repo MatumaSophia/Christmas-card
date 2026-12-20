@@ -8,9 +8,12 @@ canvas { position:fixed; inset:0; width:100%; height:100%; display:block; cursor
 .msg h1 { margin:0 0 14px; font-weight:400; font-size:clamp(2.2rem, 8vw, 5rem); letter-spacing:.04em;
           text-shadow:0 0 18px rgba(245,210,122,.7), 0 0 50px rgba(245,210,122,.35); }
 .msg p { margin:0; font-size:clamp(1rem, 2.6vw, 1.4rem); color:var(--gold); font-style:italic; opacity:.9; }
-.hint { position:fixed; bottom:calc(86px + env(safe-area-inset-bottom, 0px)); width:100%; text-align:center;
-        font:14px Georgia, serif; color:#3a3a3a; letter-spacing:.2em; pointer-events:none; transition:opacity 1s; }
-.hint.hide { opacity:0; }
+.hint { position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px; pointer-events:none; font-family:Georgia,"Times New Roman",serif; color:var(--gold); animation:hintIn 1.6s ease both, hintPulse 2.6s ease-in-out 1.6s infinite; transition:opacity 1s; }
+.hint b { font-size:clamp(1.7rem,7vw,3.4rem); letter-spacing:.08em; text-shadow:0 0 18px rgba(245,210,122,.8),0 0 46px rgba(245,210,122,.4); }
+.hint span { margin-top:14px; font-size:clamp(.85rem,2.6vw,1.1rem); letter-spacing:.2em; color:#bba66a; text-transform:uppercase; }
+@keyframes hintIn { from { opacity:0; transform:translateY(8px) } to { opacity:1; transform:none } }
+@keyframes hintPulse { 50% { opacity:.65 } }
+.hint.hide { opacity:0 !important; animation:none; }
 
 #openBtn{position:fixed;right:calc(22px + env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:5;padding:12px 30px;border-radius:999px;border:1px solid rgba(245,210,122,.7);background:rgba(0,0,0,.45);color:var(--gold);font:16px Georgia,serif;letter-spacing:.25em;text-transform:uppercase;cursor:pointer;box-shadow:0 0 18px rgba(245,210,122,.35),inset 0 0 12px rgba(245,210,122,.15);animation:glow 2.8s ease-in-out infinite;transition:background .3s,color .3s}
 #openBtn:hover{background:var(--gold);color:#000}
