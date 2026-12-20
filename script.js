@@ -177,7 +177,7 @@
   for (let i = 0; i < 9; i++) { const a = i * .698; pn += `<circle cx="${f1(Math.cos(a) * 6)}" cy="${f1(Math.sin(a) * 6)}" r="3" fill="#e9c94a" stroke="#a8841a" stroke-width=".5"/>`; }
   document.getElementById('poin').innerHTML = pn + '<circle r="3.2" fill="#f4dc78"/>';
   buildGarland(); addEventListener('resize', buildGarland);
-  // ---- Music: public-domain "Jingle Bells", played like a music box ----
+  // ---- Music: public-domain "Jingle Bells", soft, slowly fading ambient tone ----
   const MUSIC_FILE = '';   // to use your own licensed mp3 instead, e.g. 'audio/my-song.mp3'
   const soundBtn = document.getElementById('sound');
   const NOTE = { C: 523.25, D: 587.33, E: 659.25, F: 698.46, G: 783.99 };
@@ -185,29 +185,29 @@
   let ac, master, fileAudio, soundOn = true;
   function bell(f, t, d) {
     const g = ac.createGain();
-    [[f, 'sine', 1], [f * 2, 'triangle', .35], [f * 3.01, 'sine', .12]].forEach(([fr, type, v]) => {
+    [[f / 2, 'sine', 1], [f, 'sine', .22]].forEach(([fr, type, v]) => {
       const o = ac.createOscillator(), og = ac.createGain();
       o.type = type; o.frequency.value = fr; og.gain.value = v; o.connect(og); og.connect(g);
-      o.start(t); o.stop(t + d + 1.6);
+      o.start(t); o.stop(t + d + 2.6);
     });
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.2, t + .01);
-    g.gain.exponentialRampToValueAtTime(.0001, t + d + 1.5);
-    g.connect(master);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.16, t + .15);
+    g.gain.exponentialRampToValueAtTime(.0001, t + d + 2.5);
+    const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 900; g.connect(lp); lp.connect(master);
   }
   function loopTune() {
     let t = ac.currentTime + .15;
-    for (const n of TUNE) { const d = parseFloat(n.slice(1)) * .42; bell(NOTE[n[0]], t, d); t += d; }
-    setTimeout(loopTune, (t - ac.currentTime + 2.5) * 1000);
+    for (const n of TUNE) { const d = parseFloat(n.slice(1)) * .6; bell(NOTE[n[0]], t, d); t += d; }
+    setTimeout(loopTune, (t - ac.currentTime + 7) * 1000);
   }
   function startMusic() {
     soundBtn.classList.add('show');
     if (MUSIC_FILE) { fileAudio = new Audio(MUSIC_FILE); fileAudio.loop = true; fileAudio.volume = .6; fileAudio.play().catch(() => {}); return; }
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-    ac = new AC(); ac.resume(); master = ac.createGain(); master.gain.value = .5; master.connect(ac.destination); loopTune();
+    ac = new AC(); ac.resume(); master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination); master.gain.setTargetAtTime(.35, ac.currentTime + .3, 2.5); loopTune();
   }
   soundBtn.addEventListener('click', () => {
     soundOn = !soundOn; soundBtn.textContent = soundOn ? '\U0001F50A' : '\U0001F507';
-    if (fileAudio) fileAudio.muted = !soundOn; else if (master) master.gain.setTargetAtTime(soundOn ? .5 : 0, ac.currentTime, .05);
+    if (fileAudio) fileAudio.muted = !soundOn; else if (master) master.gain.setTargetAtTime(soundOn ? .35 : 0, ac.currentTime, .05);
   });
   btn.addEventListener('click', () => {
     const b = btn.getBoundingClientRect();
