@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Merry Christmas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="msg" id="msg">
+  <h1>Merry Christmas</h1>
+  <p>Wishing you joy, love and peace this season.</p>
+</div>
+<div class="hint" id="hint">MOVE YOUR CURSOR</div>
+<button id="openBtn" type="button">Open</button>
+<div id="page">
+  <canvas id="snow"></canvas>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d4520"/><stop offset=".55" stop-color="#2a8a45"/><stop offset="1" stop-color="#12552a"/></linearGradient><radialGradient id="berry" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ff7d6e"/><stop offset=".5" stop-color="#d11f26"/><stop offset="1" stop-color="#6d0a10"/></radialGradient><linearGradient id="pet" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#6d0a10"/><stop offset=".6" stop-color="#c3191f"/><stop offset="1" stop-color="#ef3a40"/></linearGradient></defs></svg>
+  <div id="garland"></div>
+  <div class="hang" style="left:24%;--l:36px;--d:32px;--c1:#ff7a6b;--c2:#c0261d;--c3:#5e0b08;animation-delay:0s"><i></i></div>
+  <div class="hang band" style="left:37%;--l:72px;--d:26px;--c1:#fff0a8;--c2:#d4a537;--c3:#6b4c0c;animation-delay:-1.3s"><i></i></div>
+  <div class="hang band" style="left:50%;--l:44px;--d:36px;--c1:#7fd69a;--c2:#1f7a3d;--c3:#0a3a1b;animation-delay:-2.4s"><i></i></div>
+  <div class="hang" style="left:63%;--l:68px;--d:27px;--c1:#ffffff;--c2:#c7ccd4;--c3:#5f6672;animation-delay:-0.7s"><i></i></div>
+  <div class="hang" style="left:76%;--l:34px;--d:32px;--c1:#ff7a6b;--c2:#c0261d;--c3:#5e0b08;animation-delay:-3s"><i></i></div>
+  <svg class="drift" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sn1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d7e5f1"/></linearGradient></defs><path d="M0 46Q130 8 280 38T560 34T860 40T1200 22V90H0Z" fill="#cfe0ee"/><path d="M0 60Q200 24 420 52T820 50T1200 44V90H0Z" fill="url(#sn1)"/><path d="M0 76Q260 50 560 70T1200 62V90H0Z" fill="#fff"/></svg>
+  <svg id="poin" viewBox="-70 -70 140 140" aria-hidden="true"></svg>
+  <svg id="h1" viewBox="0 0 140 120" aria-hidden="true"></svg>
+  <svg id="h2" viewBox="0 0 140 120" aria-hidden="true"></svg>
+  <button id="replay" type="button" title="Play the message again">↻ Replay</button>
+  <button id="sound" type="button" aria-label="Sound on or off" title="Sound on/off">🔊</button>
+  <img class="logo l1" alt="Cape Peninsula University of Technology" src="images/cpu-logo.webp">
+  <img class="logo l2" alt="ZCC Student Fellowship" src="images/zcc-fellowship-logo.webp">
+  <img class="logo l3" alt="ZCCSF 30th Anniversary 1991-2021" src="images/zccsf-30th-anniversary-logo.webp">
+  <div id="scroll"><div class="rise" id="rise">
+    <h2>Our Beloved Family</h2>
+    <h3>Kgotsong Family! 🙏</h3>
+    <p>As the BEC, we want to say thank you.</p>
+    <p>Thank you for every service you came to, every prayer you said with us and every time you simply showed up for one another. You have made this year feel like a family, and we don't take that for granted.</p>
+    <p>We hope this festive season brings you rest, laughter and time with the people you love. If you are travelling, please travel safely. If this season is a hard one for you, please know you are in our thoughts and prayers, and you are never alone in this family.</p>
+    <p class="verse">"The Lord bless thee, and keep thee: the Lord make his face shine upon thee, and be gracious unto thee: the Lord lift up his countenance upon thee, and give thee peace."<small>Numbers 6:24-26</small></p>
+    <p>We wish you and your families a blessed and merry Christmas.</p>
+    <p>We can't wait to see you all back in the new year.</p>
+    <p class="peace">Peace Be Unto You!!</p>
+    <p class="bec">BEC '26/27</p>
+  </div></div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
